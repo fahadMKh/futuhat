@@ -8,7 +8,7 @@ function rejoinBtn(){const l=store.get('fx-last',null),b=$('bRejoin');if(l&&Date
 $('bHost').onclick=async()=>{busy(true);let c,ok=false,err;
  for(let i=0;i<3&&!ok;i++){c=mkCode();try{NETAPI=await NET.open(true,c);ok=true}catch(e){err=e;if(!NET.retryHost(e))break}}
  busy(false);netReady();if(!ok){toast('تعذّر إنشاء الغرفة، حاول مجددًا');return}
- code=c;$('lcode').textContent=c.toUpperCase();$('lshare').textContent=NET.share;mode='host';phase='wait';order0=[];S=null;me=-1;
+ if(NETAPI.code)c=NETAPI.code;code=c;$('lcode').textContent=c.toUpperCase();$('lshare').textContent=NET.share;mode='host';phase='wait';order0=[];S=null;me=-1;
  NETAPI.setInfo(myInfo());NETAPI.onPeers(hostPeers);NETAPI.on('mv',onMove);NETAPI.on('pw',onPower);NETAPI.on('ch',onChat);
  $('hostOpts').hidden=false;$('bStart').hidden=false;$('lwait').textContent='';
  hostRoster();show('pLobby');demoBg()};
